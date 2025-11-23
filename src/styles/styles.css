@@ -1,0 +1,358 @@
+/* Sudoku Game Styles */
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    transform: scale(0.9); 
+    opacity: 0; 
+  }
+  to { 
+    transform: scale(1); 
+    opacity: 1; 
+  }
+}
+
+/* Container */
+.sudoku-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #e0e7ff, #f3e8ff, #fce7f3);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sudoku-wrapper {
+  max-width: 32rem;
+  width: 100%;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: bold;
+  background: linear-gradient(to right, #4f46e5, #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #64748b;
+}
+
+/* Stats Bar */
+.stats-bar {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mistakes-counter {
+  padding: 0.5rem 1rem;
+  background: #fef2f2;
+  border-radius: 0.5rem;
+}
+
+.mistakes-counter .label {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.mistakes-counter .value {
+  font-weight: bold;
+  color: #dc2626;
+}
+
+.difficulty-select {
+  padding: 0.5rem 1rem;
+  background: #eef2ff;
+  border-radius: 0.5rem;
+  color: #4338ca;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.new-game-btn {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(to right, #6366f1, #a855f7);
+  color: white;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.new-game-btn:hover {
+  background: linear-gradient(to right, #4f46e5, #9333ea);
+}
+
+/* Game Board */
+.board-container {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.board {
+  display: inline-block;
+  border: 4px solid #94a3b8;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.board-row {
+  display: flex;
+}
+
+/* Cell Styles */
+.cell {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #cbd5e1;
+}
+
+.cell-initial {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: bold;
+}
+
+.cell-editable {
+  background: white;
+  color: #4f46e5;
+}
+
+.cell-selected {
+  background: #eef2ff !important;
+  box-shadow: inset 0 0 0 4px #6366f1;
+}
+
+.cell-highlighted {
+  background: rgba(238, 242, 255, 0.5);
+}
+
+.cell-wrong {
+  color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+.cell:hover {
+  background: rgba(165, 180, 252, 0.5);
+}
+
+.border-right-thick {
+  border-right: 2px solid #94a3b8;
+}
+
+.border-bottom-thick {
+  border-bottom: 2px solid #94a3b8;
+}
+
+/* Number Pad */
+.number-pad-container {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+}
+
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.number-btn {
+  height: 3.5rem;
+  background: linear-gradient(to bottom right, #6366f1, #a855f7);
+  color: white;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.number-btn:hover {
+  background: linear-gradient(to bottom right, #4f46e5, #9333ea);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.number-btn:active {
+  transform: scale(0.95);
+}
+
+.clear-btn {
+  height: 3.5rem;
+  background: #e2e8f0;
+  color: #475569;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.clear-btn:hover {
+  background: #cbd5e1;
+}
+
+.hint-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #f59e0b;
+  color: white;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.hint-btn:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.hint-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Victory Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  max-width: 28rem;
+  margin: 0 1rem;
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  animation: scaleIn 0.3s ease-out;
+}
+
+.trophy-icon {
+  width: 5rem;
+  height: 5rem;
+  background: linear-gradient(to bottom right, #fbbf24, #f97316);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  color: white;
+}
+
+.modal-title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.modal-text {
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.modal-mistakes {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+}
+
+.play-again-btn {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(to right, #6366f1, #a855f7);
+  color: white;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.play-again-btn:hover {
+  background: linear-gradient(to right, #4f46e5, #9333ea);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .sudoku-container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 2.25rem;
+  }
+
+  .cell {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .number-btn, .clear-btn {
+    height: 3rem;
+    font-size: 1rem;
+  }
+}
